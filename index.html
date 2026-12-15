@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-step form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <ol class="steps" aria-label="Progress">
+      <li><span class="num">1</span><span class="label"><small>Step 1</small><b>Your info</b></span></li>
+      <li><span class="num">2</span><span class="label"><small>Step 2</small><b>Select plan</b></span></li>
+      <li><span class="num">3</span><span class="label"><small>Step 3</small><b>Add-ons</b></span></li>
+      <li><span class="num">4</span><span class="label"><small>Step 4</small><b>Summary</b></span></li>
+    </ol>
+
+    <form id="form" novalidate>
+      <section data-step="1">
+        <h1>Personal info</h1>
+        <p class="lead">Please provide your name, email address, and phone number.</p>
+        <div class="field">
+          <div class="row"><label for="name">Name</label><span class="error" id="name-err"></span></div>
+          <input id="name" name="name" type="text" placeholder="e.g. Stephen King" autocomplete="name">
+        </div>
+        <div class="field">
+          <div class="row"><label for="email">Email Address</label><span class="error" id="email-err"></span></div>
+          <input id="email" name="email" type="email" placeholder="e.g. stephenking@lorem.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <div class="row"><label for="phone">Phone Number</label><span class="error" id="phone-err"></span></div>
+          <input id="phone" name="phone" type="tel" placeholder="e.g. +1 234 567 890" autocomplete="tel">
+        </div>
+      </section>
+
+      <section data-step="2" hidden>
+        <h1>Select your plan</h1>
+        <p class="lead">You have the option of monthly or yearly billing.</p>
+        <div class="options plans" id="plans"></div>
+        <p class="error block" id="plan-err"></p>
+        <div class="billing">
+          <span id="lbl-mo" class="on">Monthly</span>
+          <label class="switch"><input type="checkbox" id="billing" aria-label="Yearly billing"><span></span></label>
+          <span id="lbl-yr">Yearly</span>
+        </div>
+      </section>
+
+      <section data-step="3" hidden>
+        <h1>Pick add-ons</h1>
+        <p class="lead">Add-ons help enhance your gaming experience.</p>
+        <div class="options" id="addons"></div>
+        <p class="error block" id="addon-err"></p>
+      </section>
+
+      <section data-step="4" hidden>
+        <h1>Finishing up</h1>
+        <p class="lead">Double-check everything looks OK before confirming.</p>
+        <div id="summary"></div>
+      </section>
+
+      <section data-step="5" class="thanks" hidden>
+        <div class="check" aria-hidden="true">✓</div>
+        <h1>Thank you!</h1>
+        <p class="lead">Thanks for confirming your subscription! We hope you have fun using our platform. If you ever need support, please feel free to email us at support@loremgaming.com.</p>
+      </section>
+
+      <div class="nav" id="nav">
+        <button type="button" class="back" id="back">Go Back</button>
+        <button type="submit" class="next" id="next">Next Step</button>
+      </div>
+    </form>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
