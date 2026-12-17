@@ -1,0 +1,429 @@
+
+- {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: "Ubuntu", sans-serif;
+  font-size: 16px;
+  background: #eaf2ff;
+  color: #02295a;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  width: 100%;
+  max-width: 940px;
+  min-height: 600px;
+  padding: 20px;
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 20px;
+}
+
+.steps {
+  list-style: none;
+  padding: 40px 30px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  color: white;
+  background: #473dff;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.num {
+  width: 35px;
+  height: 35px;
+  border: 2px solid white;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.steps li.active .num {
+  background: #bee2f5;
+  color: #02295a;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.label small {
+  font-size: 12px;
+  color: #d6d9e6;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 50px;
+}
+
+section {
+  flex: 1;
+}
+
+section[hidden] {
+  display: none;
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.lead {
+  color: #9699aa;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+label {
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+  width: 100%;
+  padding: 14px;
+  font: inherit;
+  border: 1px solid #d6d9e6;
+  border-radius: 8px;
+}
+
+input.invalid {
+  border-color: #ed3548;
+}
+
+.error {
+  color: #ed3548;
+  font-size: 13px;
+}
+
+.error.block {
+  margin-top: 15px;
+}
+
+.options {
+  display: grid;
+  gap: 15px;
+}
+
+.plans {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.option {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border: 1px solid #d6d9e6;
+  border-radius: 10px;
+}
+
+.option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.plans .option {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: bold;
+}
+
+.plans input:checked + .icon {
+  border: 3px solid #473dff;
+}
+
+.opt-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.opt-text small {
+  color: #9699aa;
+}
+
+.plans .opt-text small,
+.price {
+  color: #473dff;
+}
+
+.price {
+  font-size: 14px;
+}
+
+.box {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #d6d9e6;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 12px;
+}
+
+.option input:checked + .box {
+  background: #473dff;
+}
+
+.option input:checked + .box::after {
+  content: "✓";
+}
+
+.billing {
+  margin-top: 25px;
+  padding: 15px;
+  background: #f0f6ff;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  color: #9699aa;
+}
+
+.billing .on {
+  color: #02295a;
+}
+
+.switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.switch span {
+  display: block;
+  width: 40px;
+  height: 22px;
+  background: #02295a;
+  border-radius: 20px;
+}
+
+.summary-box {
+  background: #f0f6ff;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #9699aa;
+  font-size: 14px;
+}
+
+.sum-row + .sum-row {
+  margin-top: 15px;
+}
+
+.sum-row.main {
+  color: #02295a;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #d6d9e6;
+  margin-bottom: 20px;
+}
+
+.sum-row.main b {
+  display: block;
+}
+
+.sum-row .val {
+  color: #02295a;
+}
+
+.change {
+  background: none;
+  border: none;
+  color: #9699aa;
+  text-decoration: underline;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px;
+  color: #9699aa;
+}
+
+.total b {
+  color: #473dff;
+  font-size: 20px;
+}
+
+.thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.thanks .lead {
+  max-width: 450px;
+  margin-bottom: 0;
+}
+
+.check {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #473dff;
+  color: white;
+  font-size: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+#nav[hidden],
+.nav .back[hidden] {
+  display: none;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 0 15px;
+}
+
+.nav .back {
+  background: none;
+  border: none;
+  color: #9699aa;
+  font: inherit;
+}
+
+.next {
+  margin-left: auto;
+  padding: 14px 25px;
+  background: #02295a;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font: inherit;
+}
+
+.next.confirm {
+  background: #473dff;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding: 0;
+    display: block;
+    background: #f0f6ff;
+  }
+
+  .card {
+    display: block;
+    min-height: 100vh;
+    padding: 0;
+    border-radius: 0;
+    background: #f0f6ff;
+  }
+
+  .steps {
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px 15px 120px;
+    border-radius: 0;
+  }
+
+  .label {
+    display: none;
+  }
+
+  form {
+    margin: -90px 15px 0;
+    padding: 0 0 100px;
+  }
+
+  section {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 10px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .plans {
+    grid-template-columns: 1fr;
+  }
+
+  .plans .option {
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 15px;
+  }
+}
